@@ -1,0 +1,38 @@
+{
+  "project_info": {
+    "project_number": "555437238203",
+    "project_id": "remindly-911",
+    "storage_bucket": "remindly-911.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:555437238203:android:28e0d1e9a22d2e9f05069e",
+        "android_client_info": {
+          "package_name": "za.co.templeman.remindly"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "555437238203-grkemne689qgvm4a8r221pfto6g9qjsl.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "za.co.templeman.remindly",
+            "certificate_hash": "e67cdac77cc6259bf123dc9ec6357505f349933d"
+          }
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCOexZ_4REqMwB8goNrru5cpHJ3-iPFHQw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

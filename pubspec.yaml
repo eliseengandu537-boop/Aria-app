@@ -1,0 +1,72 @@
+name: remindly
+description: A smart reminder and task app with free and premium plans.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+  flutter: ">=3.19.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.6
+
+  # State management
+  provider: ^6.1.2
+
+  # Firebase
+  firebase_core: ^2.31.0
+  firebase_auth: ^4.19.5
+  cloud_firestore: ^4.17.3
+
+  # Local notifications
+  flutter_local_notifications: ^17.1.2
+  timezone: ^0.9.4
+  permission_handler: ^11.3.1
+
+  # Ads — temporarily disabled (incompatibility with AGP 9). Re-add when compatible.
+  # google_mobile_ads: ^5.1.0
+
+  # In-app purchase (premium)
+  in_app_purchase: ^3.2.0
+
+  # AI assistant (Gemini)
+  google_generative_ai: ^0.4.6
+
+  # Phone calendar integration (Android Calendar Provider — works with whatever
+  # calendar app the user has: Google, Samsung, Outlook, etc.)
+  device_calendar: ^4.3.3
+
+  # Gmail auto-send via OAuth
+  google_sign_in: ^6.2.2
+  googleapis: ^13.2.0
+  extension_google_sign_in_as_googleapis_auth: ^2.0.12
+  # Exact-time background alarm to auto-send emails at scheduled time
+  android_alarm_manager_plus: ^4.0.7
+
+  # WhatsApp smart-send + general URL launching
+  url_launcher: ^6.3.1
+
+  # Utilities
+  intl: ^0.19.0
+  shared_preferences: ^2.2.3
+  uuid: ^4.4.0
+  google_fonts: ^6.2.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  flutter_launcher_icons: ^0.13.1
+
+flutter:
+  uses-material-design: true
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/icon/icon.png"
+  adaptive_icon_background: "#6750A4"
+  adaptive_icon_foreground: "assets/icon/icon_foreground.png"
+  min_sdk_android: 23

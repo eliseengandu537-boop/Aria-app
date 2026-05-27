@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Remindly — UI Preview</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Material+Symbols+Outlined" rel="stylesheet">
+<style>
+  :root {
+    --primary: #6750A4;
+    --on-primary: #FFFFFF;
+    --primary-container: #EADDFF;
+    --on-primary-container: #21005D;
+    --secondary-container: #E8DEF8;
+    --on-secondary-container: #1D192B;
+    --surface: #FEF7FF;
+    --surface-low: #F7F2FA;
+    --surface-container-low: #F4EDF4;
+    --on-surface: #1D1B20;
+    --on-surface-variant: #49454F;
+    --outline: #79747E;
+    --error: #B3261E;
+    --error-container: #F9DEDC;
+    --on-error-container: #410E0B;
+    --shadow: 0 1px 2px rgba(0,0,0,.08);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: linear-gradient(135deg, #2a1e3f 0%, #1a1226 100%);
+    color: #fff;
+    min-height: 100vh;
+    padding: 40px 24px 60px;
+  }
+  h1.title {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+  p.sub {
+    text-align: center;
+    color: #c8b6d8;
+    margin: 0 0 40px;
+    font-size: 15px;
+  }
+  .frames {
+    display: flex;
+    gap: 32px;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    max-width: 1600px;
+    margin: 0 auto;
+  }
+
+  .phone {
+    width: 360px;
+    height: 740px;
+    background: var(--surface);
+    border-radius: 36px;
+    overflow: hidden;
+    position: relative;
+    color: var(--on-surface);
+    box-shadow: 0 30px 60px rgba(0,0,0,.45), 0 0 0 8px #111 inset;
+    border: 4px solid #111;
+    display: flex;
+    flex-direction: column;
+  }
+  .phone .notch {
+    position: absolute;
+    top: 8px; left: 50%;
+    transform: translateX(-50%);
+    width: 96px; height: 22px;
+    background: #111;
+    border-radius: 12px;
+    z-index: 10;
+  }
+  .screen-label {
+    text-align: center;
+    color: #c8b6d8;
+    font-weight: 500;
+    margin-top: 14px;
+    font-size: 14px;
+  }
+
+  /* Status bar */
+  .statusbar {
+    height: 36px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 0 24px 4px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--on-surface);
+  }
+  .statusbar .icons { display: flex; gap: 4px; font-size: 14px; }
+
+  /* App bar */
+  .appbar {
+    height: 56px;
+    display: flex;
+    align-items: center;
+    padding: 0 8px 0 16px;
+    background: var(--surface);
+  }
+  .appbar .title-text {
+    font-size: 20px; font-weight: 700;
+    flex: 1;
+  }
+  .appbar .icon-btn {
+    width: 40px; height: 40px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 20px;
+  }
+  .appbar .icon-btn:hover { background: var(--surface-container-low); }
+
+  /* Material icons */
+  .mi { font-family: 'Material Symbols Outlined'; font-weight: normal; font-style: normal; line-height: 1; }
+  .mi-20 { font-size: 20px; }
+  .mi-24 { font-size: 24px; }
+  .mi-32 { font-size: 32px; }
+  .mi-48 { font-size: 48px; }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    border-bottom: 1px solid #e7e0ec;
+    background: var(--surface);
+  }
+  .tab {
+    flex: 1;
+    text-align: center;
+    padding: 14px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--on-surface-variant);
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+  }
+  .tab.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+  }
+
+  /* Card / reminder tile */
+  .body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+    background: var(--surface);
+  }
+  .card {
+    background: var(--surface-container-low);
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .check {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    border: 2px solid var(--outline);
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .check.done {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--on-primary);
+  }
+  .check.done::after {
+    content: '✓'; font-size: 15px; font-weight: 700;
+  }
+  .card .title {
+    font-weight: 600;
+    font-size: 15px;
+    margin: 0 0 2px;
+    color: var(--on-surface);
+  }
+  .card .title.done {
+    text-decoration: line-through;
+    color: var(--on-surface-variant);
+  }
+  .card .notes {
+    font-size: 13px;
+    color: var(--on-surface-variant);
+    margin: 0 0 4px;
+  }
+  .card .due {
+    font-size: 12px;
+    color: var(--on-surface-variant);
+    display: flex; align-items: center; gap: 4px;
+  }
+  .card .due.overdue {
+    color: var(--error);
+    font-weight: 600;
+  }
+  .card .star {
+    margin-left: auto;
+    color: var(--on-surface-variant);
+    font-size: 22px;
+  }
+  .card .star.on { color: #f5b400; }
+
+  /* FAB */
+  .fab {
+    position: absolute;
+    right: 18px; bottom: 90px;
+    background: var(--primary);
+    color: var(--on-primary);
+    padding: 14px 20px;
+    border-radius: 18px;
+    display: flex; align-items: center; gap: 8px;
+    font-weight: 600;
+    font-size: 15px;
+    box-shadow: 0 6px 12px rgba(103,80,164,.4);
+  }
+
+  /* Banner ad */
+  .ad-banner {
+    height: 50px;
+    background: #ddd;
+    color: #333;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px;
+    border-top: 1px solid #ccc;
+    font-family: monospace;
+  }
+
+  /* Form fields */
+  .field {
+    background: var(--surface-container-low);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .field .label {
+    color: var(--on-surface-variant);
+    font-size: 14px;
+  }
+  .field .value {
+    flex: 1;
+    font-size: 15px;
+    color: var(--on-surface);
+  }
+  .field-stack {
+    background: var(--surface-container-low);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .field-stack .label {
+    font-size: 12px;
+    color: var(--on-surface-variant);
+    margin-bottom: 4px;
+  }
+  .field-stack .value {
+    font-size: 15px;
+    color: var(--on-surface);
+  }
+
+  /* Filled button */
+  .btn {
+    width: 100%;
+    background: var(--primary);
+    color: var(--on-primary);
+    border: none;
+    padding: 16px;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    margin: 8px 0;
+    cursor: pointer;
+    text-align: center;
+  }
+  .btn.outlined {
+    background: transparent;
+    color: var(--primary);
+    border: 1px solid var(--outline);
+  }
+
+  /* Login */
+  .login-hero {
+    width: 72px; height: 72px;
+    background: var(--primary-container);
+    color: var(--on-primary-container);
+    border-radius: 20px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 40px auto 24px;
+  }
+  .center { text-align: center; }
+  .h1 { font-size: 28px; font-weight: 700; margin: 0; color: var(--on-surface); }
+  .muted { color: var(--on-surface-variant); font-size: 14px; margin: 6px 0 0; }
+  .padded { padding: 0 24px 24px; }
+
+  /* Chips */
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip {
+    padding: 6px 14px;
+    border: 1px solid var(--outline);
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--on-surface);
+  }
+  .chip.selected {
+    background: var(--secondary-container);
+    color: var(--on-secondary-container);
+    border-color: transparent;
+  }
+
+  /* Segmented */
+  .segmented {
+    display: flex;
+    border: 1px solid var(--outline);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .segmented .seg {
+    flex: 1;
+    padding: 10px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--on-surface);
+    border-right: 1px solid var(--outline);
+  }
+  .segmented .seg:last-child { border-right: none; }
+  .segmented .seg.active {
+    background: var(--secondary-container);
+    color: var(--on-secondary-container);
+  }
+
+  /* Premium card */
+  .premium-hero {
+    width: 88px; height: 88px;
+    background: var(--primary-container);
+    color: var(--on-primary-container);
+    border-radius: 24px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 24px auto 16px;
+  }
+  .benefit {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 10px 0;
+  }
+  .benefit .badge {
+    width: 44px; height: 44px;
+    background: var(--secondary-container);
+    color: var(--on-secondary-container);
+    border-radius: 22px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .benefit .b-title {
+    font-size: 15px; font-weight: 600;
+    color: var(--on-surface);
+  }
+  .benefit .b-desc {
+    font-size: 13px;
+    color: var(--on-surface-variant);
+    margin-top: 2px;
+  }
+
+  /* Settings */
+  .list-card {
+    background: var(--surface-container-low);
+    border-radius: 16px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .list-item {
+    display: flex; align-items: center; gap: 16px;
+    padding: 14px 16px;
+    border-bottom: 1px solid #e7e0ec;
+  }
+  .list-item:last-child { border-bottom: none; }
+  .list-item .leading { color: var(--on-surface-variant); }
+  .list-item .li-text { flex: 1; }
+  .list-item .li-title { font-size: 15px; color: var(--on-surface); }
+  .list-item .li-sub { font-size: 13px; color: var(--on-surface-variant); margin-top: 2px; }
+  .avatar {
+    width: 40px; height: 40px;
+    border-radius: 20px;
+    background: var(--primary-container);
+    color: var(--on-primary-container);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 600;
+  }
+  .upgrade-card {
+    background: var(--primary-container);
+    color: var(--on-primary-container);
+    border-radius: 16px;
+    padding: 14px 16px;
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 12px;
+  }
+  .upgrade-card .li-sub { color: var(--on-primary-container); opacity: .8; }
+</style>
+</head>
+<body>
+
+<h1 class="title">Remindly — UI Preview</h1>
+<p class="sub">This is a static mockup of how the Flutter app will render on a real Android phone.</p>
+
+<div class="frames">
+
+  <!-- LOGIN -->
+  <div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="statusbar">
+        <span>9:41</span>
+        <span class="icons">
+          <span class="mi mi-20">signal_cellular_alt</span>
+          <span class="mi mi-20">wifi</span>
+          <span class="mi mi-20">battery_full</span>
+        </span>
+      </div>
+      <div class="body" style="padding: 0;">
+        <div class="login-hero">
+          <span class="mi mi-32">notifications_active</span>
+        </div>
+        <div class="center padded">
+          <p class="h1">Welcome back</p>
+          <p class="muted">Sign in to your reminders</p>
+        </div>
+        <div class="padded">
+          <div class="field">
+            <span class="mi mi-20" style="color: var(--on-surface-variant);">mail</span>
+            <span class="value" style="color: var(--on-surface-variant);">luke@templeman.co.za</span>
+          </div>
+          <div class="field">
+            <span class="mi mi-20" style="color: var(--on-surface-variant);">lock</span>
+            <span class="value" style="color: var(--on-surface-variant);">••••••••</span>
+            <span class="mi mi-20" style="color: var(--on-surface-variant);">visibility_off</span>
+          </div>
+          <div style="text-align: right; margin: -4px 0 12px;">
+            <a style="color: var(--primary); font-size: 13px; font-weight: 600; text-decoration: none;">Forgot password?</a>
+          </div>
+          <button class="btn">Sign in</button>
+          <p class="center muted" style="margin-top: 16px;">
+            Don't have an account? <span style="color: var(--primary); font-weight: 600;">Sign up</span>
+          </p>
+        </div>
+      </div>
+    </div>
+    <p class="screen-label">1. Sign in screen</p>
+  </div>
+
+  <!-- HOME -->
+  <div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="statusbar">
+        <span>9:41</span>
+        <span class="icons">
+          <span class="mi mi-20">signal_cellular_alt</span>
+          <span class="mi mi-20">wifi</span>
+          <span class="mi mi-20">battery_full</span>
+        </span>
+      </div>
+      <div class="appbar">
+        <span class="title-text">Remindly</span>
+        <div class="icon-btn"><span class="mi mi-24" style="color: var(--primary);">workspace_premium</span></div>
+        <div class="icon-btn"><span class="mi mi-24" style="color: var(--on-surface-variant);">settings</span></div>
+      </div>
+      <div class="tabs">
+        <div class="tab">Today</div>
+        <div class="tab active">All</div>
+        <div class="tab">Favorites</div>
+      </div>
+      <div class="body">
+        <div class="card">
+          <div class="check"></div>
+          <div style="flex: 1;">
+            <p class="title">Call the dentist</p>
+            <p class="notes">Reschedule cleaning appointment</p>
+            <div class="due overdue">
+              <span class="mi mi-20" style="font-size: 14px;">schedule</span>
+              <span>Mon, 25 May • 14:00</span>
+            </div>
+          </div>
+          <span class="mi star on">star</span>
+        </div>
+        <div class="card">
+          <div class="check"></div>
+          <div style="flex: 1;">
+            <p class="title">Submit project proposal</p>
+            <p class="notes">Final draft to client</p>
+            <div class="due">
+              <span class="mi mi-20" style="font-size: 14px;">schedule</span>
+              <span>Tue, 26 May • 09:00</span>
+            </div>
+          </div>
+          <span class="mi star">star_border</span>
+        </div>
+        <div class="card">
+          <div class="check done"></div>
+          <div style="flex: 1;">
+            <p class="title done">Buy groceries</p>
+            <p class="notes" style="text-decoration: line-through;">Milk, eggs, bread</p>
+          </div>
+          <span class="mi star">star_border</span>
+        </div>
+        <div class="card">
+          <div class="check"></div>
+          <div style="flex: 1;">
+            <p class="title">Gym session</p>
+            <div class="due">
+              <span class="mi mi-20" style="font-size: 14px;">schedule</span>
+              <span>Wed, 27 May • 18:30</span>
+            </div>
+          </div>
+          <span class="mi star on">star</span>
+        </div>
+        <div class="card">
+          <div class="check"></div>
+          <div style="flex: 1;">
+            <p class="title">Read 30 pages</p>
+            <p class="notes">"Atomic Habits"</p>
+          </div>
+          <span class="mi star">star_border</span>
+        </div>
+      </div>
+      <div class="fab">
+        <span class="mi mi-20">add</span>
+        <span>New</span>
+      </div>
+      <div class="ad-banner">[ AdMob banner — hidden for Premium ]</div>
+    </div>
+    <p class="screen-label">2. Home — All reminders</p>
+  </div>
+
+  <!-- ADD REMINDER -->
+  <div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="statusbar">
+        <span>9:41</span>
+        <span class="icons">
+          <span class="mi mi-20">signal_cellular_alt</span>
+          <span class="mi mi-20">wifi</span>
+          <span class="mi mi-20">battery_full</span>
+        </span>
+      </div>
+      <div class="appbar">
+        <div class="icon-btn"><span class="mi mi-24">arrow_back</span></div>
+        <span class="title-text">New reminder</span>
+        <div class="icon-btn"><span class="mi mi-24" style="color: #f5b400;">star</span></div>
+      </div>
+      <div class="body">
+        <div class="field-stack">
+          <div class="label">Title</div>
+          <div class="value">Call the dentist</div>
+        </div>
+        <div class="field-stack" style="min-height: 110px;">
+          <div class="label">Notes</div>
+          <div class="value" style="color: var(--on-surface-variant);">Reschedule cleaning appointment</div>
+        </div>
+        <div class="card" style="padding: 14px 16px; margin-bottom: 16px;">
+          <span class="mi mi-24" style="color: var(--on-surface-variant);">schedule</span>
+          <div style="flex: 1; font-size: 15px; color: var(--on-surface);">Mon, 25 May 2026 • 14:00</div>
+          <span class="mi mi-24" style="color: var(--on-surface-variant);">close</span>
+        </div>
+        <p style="font-size: 13px; font-weight: 600; margin: 0 0 8px;">Priority</p>
+        <div class="segmented">
+          <div class="seg">↓ Low</div>
+          <div class="seg active">— Normal</div>
+          <div class="seg">↑ High</div>
+        </div>
+        <p style="font-size: 13px; font-weight: 600; margin: 0 0 8px;">Category</p>
+        <div class="chips">
+          <div class="chip selected">Task</div>
+          <div class="chip">Favorite</div>
+          <div class="chip">Note</div>
+          <div class="chip">Personal</div>
+          <div class="chip">Work</div>
+          <div class="chip">Other</div>
+        </div>
+        <button class="btn" style="margin-top: 24px;">Create reminder</button>
+      </div>
+    </div>
+    <p class="screen-label">3. Add / edit reminder</p>
+  </div>
+
+  <!-- PREMIUM -->
+  <div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="statusbar">
+        <span>9:41</span>
+        <span class="icons">
+          <span class="mi mi-20">signal_cellular_alt</span>
+          <span class="mi mi-20">wifi</span>
+          <span class="mi mi-20">battery_full</span>
+        </span>
+      </div>
+      <div class="appbar">
+        <div class="icon-btn"><span class="mi mi-24">arrow_back</span></div>
+        <span class="title-text">Remindly Premium</span>
+      </div>
+      <div class="body">
+        <div class="premium-hero">
+          <span class="mi mi-48">workspace_premium</span>
+        </div>
+        <p class="center h1" style="font-size: 24px;">Unlock everything</p>
+        <p class="center muted" style="margin-bottom: 20px;">Get the most out of Remindly with Premium.</p>
+        <div class="benefit">
+          <div class="badge"><span class="mi mi-24">all_inclusive</span></div>
+          <div>
+            <div class="b-title">Unlimited reminders</div>
+            <div class="b-desc">No more 10-reminder cap. Plan as much as you want.</div>
+          </div>
+        </div>
+        <div class="benefit">
+          <div class="badge"><span class="mi mi-24">block</span></div>
+          <div>
+            <div class="b-title">No ads</div>
+            <div class="b-desc">A clean, distraction-free experience.</div>
+          </div>
+        </div>
+        <div class="benefit">
+          <div class="badge"><span class="mi mi-24">cloud_sync</span></div>
+          <div>
+            <div class="b-title">Cloud sync</div>
+            <div class="b-desc">Your reminders stay in sync across all your devices.</div>
+          </div>
+        </div>
+        <div class="benefit">
+          <div class="badge"><span class="mi mi-24">support_agent</span></div>
+          <div>
+            <div class="b-title">Priority support</div>
+            <div class="b-desc">Get faster responses when you need help.</div>
+          </div>
+        </div>
+        <button class="btn" style="margin-top: 20px;">Upgrade — $2.99/month</button>
+        <button class="btn outlined">Restore purchases</button>
+        <p class="center muted" style="font-size: 12px; margin-top: 12px;">
+          Subscription renews automatically. Cancel anytime in Google Play.
+        </p>
+      </div>
+    </div>
+    <p class="screen-label">4. Premium upgrade</p>
+  </div>
+
+  <!-- SETTINGS -->
+  <div>
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="statusbar">
+        <span>9:41</span>
+        <span class="icons">
+          <span class="mi mi-20">signal_cellular_alt</span>
+          <span class="mi mi-20">wifi</span>
+          <span class="mi mi-20">battery_full</span>
+        </span>
+      </div>
+      <div class="appbar">
+        <div class="icon-btn"><span class="mi mi-24">arrow_back</span></div>
+        <span class="title-text">Settings</span>
+      </div>
+      <div class="body">
+        <div class="list-card">
+          <div class="list-item">
+            <div class="avatar">L</div>
+            <div class="li-text">
+              <div class="li-title">luke@templeman.co.za</div>
+              <div class="li-sub">Free plan</div>
+            </div>
+          </div>
+        </div>
+        <div class="upgrade-card">
+          <span class="mi mi-24">workspace_premium</span>
+          <div class="li-text">
+            <div class="li-title" style="font-weight: 600;">Upgrade to Premium</div>
+            <div class="li-sub">Unlimited reminders, no ads, cloud sync</div>
+          </div>
+          <span class="mi mi-24">chevron_right</span>
+        </div>
+        <div class="list-card">
+          <div class="list-item">
+            <span class="mi mi-24 leading">notifications</span>
+            <div class="li-text">
+              <div class="li-title">Notification permissions</div>
+              <div class="li-sub">Make sure reminders can alert you on time.</div>
+            </div>
+            <span class="mi mi-24 leading">chevron_right</span>
+          </div>
+          <div class="list-item">
+            <span class="mi mi-24 leading">info</span>
+            <div class="li-text">
+              <div class="li-title">About</div>
+              <div class="li-sub">Version 1.0.0</div>
+            </div>
+          </div>
+        </div>
+        <div class="list-card">
+          <div class="list-item">
+            <span class="mi mi-24" style="color: var(--error);">logout</span>
+            <div class="li-text">
+              <div class="li-title" style="color: var(--error);">Sign out</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="screen-label">5. Settings</p>
+  </div>
+
+</div>
+
+<p style="text-align: center; color: #8a7a9d; margin-top: 50px; font-size: 13px;">
+  This is a static HTML preview. The real Flutter app will look almost identical but with smooth animations, haptics, and native scrolling.
+</p>
+
+</body>
+</html>
